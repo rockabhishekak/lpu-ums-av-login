@@ -23,7 +23,7 @@ Open the **Extensions** menu (the puzzle-piece icon in the browser toolbar) and 
 
 ## 4. Sign in on your next visit
 
-Visit the [UMS login page](https://ums.lpu.in/lpuums/) or select **Open UMS** in the extension. The extension fills in your saved ID and password. If Cloudflare verification appears, let it finish in the browser. When the extension detects the second password prompt, it waits one second, fills in only the password, and selects **Login**. Complete any OTP or CAPTCHA prompt yourself.
+Visit the [UMS login page](https://ums.lpu.in/lpuums/) or select **Open UMS** in the extension. Auto-login also runs on the [UMS sign-in page after logout or session expiry](https://ums.lpu.in/lpuums/LoginNew.aspx). The extension fills in your saved ID and password. If Cloudflare verification appears, let it finish in the browser. When the extension detects the second password prompt, it waits one second, fills in only the password, and selects **Login**. Complete any OTP or CAPTCHA prompt yourself.
 
 When you reopen the popup, **Auto-login is on for your saved ID** confirms that your details are saved. Check the UMS tab to confirm that you are signed in.
 

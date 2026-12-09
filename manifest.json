@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LPU UMS AV Login",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Sign in with your saved registration ID when you open LPU UMS.",
   "permissions": ["storage"],
   "background": { "service_worker": "background.js" },

@@ -1,7 +1,14 @@
 (() => {
-  if (!/^\/lpuums(?:\/(?:default\.aspx)?)?$/i.test(location.pathname)) return;
-
   const attemptKey = "lpu-ums-auto-login:last-attempt";
+  const stageKey = "lpu-ums-auto-login:password-step";
+  // A dashboard visit ends the previous login attempt, including its retry cooldown.
+  if (/^\/lpuums\/studentdashboard\.aspx$/i.test(location.pathname)) {
+    sessionStorage.removeItem(attemptKey);
+    sessionStorage.removeItem(stageKey);
+    return;
+  }
+  if (!/^\/lpuums(?:\/(?:(?:default|loginnew)\.aspx)?)?$/i.test(location.pathname)) return;
+
   const retryDelay = 30_000;
   const describe = (element) => [
     element.id, element.name, element.placeholder, element.getAttribute("aria-label"),
@@ -52,7 +59,7 @@
   async function run() {
     const credentials = await chrome.runtime.sendMessage({ type: "ums-credentials" });
     if (!credentials?.registration || !credentials.password) return;
-    const stageKey = "lpu-ums-auto-login:password-step";
+
     const deadline = Date.now() + 180_000;
     let stage = JSON.parse(sessionStorage.getItem(stageKey) || "null");
     if (stage?.until <= Date.now()) stage = null;

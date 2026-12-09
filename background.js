@@ -1,5 +1,5 @@
 // Developer: Abhishek kumar <abhishekji7631@gmaill.com>
-const loginPath = /^\/lpuums(?:\/(?:default\.aspx)?)?$/i;
+const loginPath = /^\/lpuums(?:\/(?:(?:default|loginnew)\.aspx)?)?$/i;
 const storageReady = chrome.storage.local.setAccessLevel({
   accessLevel: "TRUSTED_CONTEXTS"
 });
