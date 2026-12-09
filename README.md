@@ -1,42 +1,43 @@
 # LPU UMS AV Login
 
-Apne laptop par [LPU UMS](https://ums.lpu.in/lpuums/) kholte hi registration ID aur password fill karne ke liye ek personal Chrome aur Edge extension. Ye ek independent project hai.
+LPU UMS AV Login fills in your registration ID and password when you visit the [LPU UMS login page](https://ums.lpu.in/lpuums/). It is an independent extension for desktop Chrome and Microsoft Edge.
 
-## 1. Extension download karo
+## 1. Download the extension
 
-**[Latest ZIP download karo](https://github.com/rockabhishekak/lpu-ums-av-login/archive/refs/heads/main.zip)**. GitHub par **Code → Download ZIP** se bhi yahi files milengi. Windows mein ZIP par right-click karke **Extract All** karo. Extracted folder ko aisi jagah rakho jahan se tum use baad mein move ya delete na karo.
+[Download the latest ZIP](https://github.com/rockabhishekak/lpu-ums-av-login/archive/refs/heads/main.zip), or select **Code → Download ZIP** on GitHub. On Windows, right-click the ZIP and choose **Extract All**. Keep the extracted folder in a permanent location because your browser loads the extension from that folder.
 
-## 2. Browser mein install karo
+## 2. Install in Chrome or Edge
 
-1. Desktop Chrome ki address bar mein `chrome://extensions` kholo. Edge ke liye `edge://extensions` kholo.
-2. **Developer mode** on karo aur **Load unpacked** dabao.
-3. Extracted folder ke andar woh folder select karo jisme `manifest.json` dikhta hai. GitHub se download kiye ZIP mein iska naam aam taur par `lpu-ums-av-login-main` hoga.
-4. Extensions list mein **LPU UMS AV Login** dikh jayega.
+1. Enter `chrome://extensions` in the Chrome address bar, or `edge://extensions` in Edge.
+2. Turn on **Developer mode** and select **Load unpacked**.
+3. Select the extracted folder that directly contains `manifest.json`. The GitHub ZIP usually names this folder `lpu-ums-av-login-main`.
+4. Look for **LPU UMS AV Login** in the list of installed extensions.
 
-![Chrome Extensions page with Developer mode enabled, Load unpacked visible and LPU UMS AV Login installed](docs/screenshots/load-unpacked.png)
+![Chrome Extensions page showing Developer mode, Load unpacked, and the installed LPU UMS AV Login extension](docs/screenshots/load-unpacked.png)
 
-## 3. Pehli baar apna login save karo
+## 3. Save your login details
 
-Chrome toolbar ke **Extensions** (puzzle icon) menu se **LPU UMS AV Login** kholo. Apni registration ID aur UMS password bharo, phir **Save and open UMS** dabao. Portal naye tab mein khulega. Screenshot mein example details hain.
+Open the **Extensions** menu (the puzzle-piece icon in the browser toolbar) and select **LPU UMS AV Login**. Enter your registration ID and UMS password, then select **Save and open UMS**. The portal opens in a new tab. The screenshot below uses a demo account.
 
-![Extension popup with a demo registration ID, masked password and Save and open UMS button](docs/screenshots/setup.png)
+![Extension popup showing a demo registration ID, a masked password, and the Save and open UMS button](docs/screenshots/setup.png)
 
-## 4. Agli baar UMS kaise khulega?
+## 4. Sign in on your next visit
 
-[UMS login page](https://ums.lpu.in/lpuums/) kholo ya extension mein **Open UMS** dabao. Pehle step par extension saved ID aur password bharta hai. Agar Cloudflare verification dikhaye, browser mein use poora hone do. Jab extension doosre password step ko pehchanta hai, woh ek second rukkar sirf password bharta hai aur **Login** dabata hai. Agar OTP ya CAPTCHA maanga jaye, verification khud complete karo.
+Visit the [UMS login page](https://ums.lpu.in/lpuums/) or select **Open UMS** in the extension. The extension fills in your saved ID and password. If Cloudflare verification appears, let it finish in the browser. When the extension detects the second password prompt, it waits one second, fills in only the password, and selects **Login**. Complete any OTP or CAPTCHA prompt yourself.
 
-Popup dobara kholne par saved registration ID aur **Auto-login is on for your saved ID** dikhega. Iska matlab details save ho gayi hain. Account mein sign-in hua hai ya nahi, woh UMS page par dekho.
+When you reopen the popup, **Auto-login is on for your saved ID** confirms that your details are saved. Check the UMS tab to confirm that you are signed in.
 
-![Saved-login popup showing the saved demo ID and Remove saved login button](docs/screenshots/saved.png)
+![Saved-login popup showing the demo registration ID and the Remove saved login button](docs/screenshots/saved.png)
 
-## Password badalna ya hatana
+## Update or remove your saved login
 
-- **Update:** Popup mein apni ID check karo, naya password bharo aur **Save and open UMS** dabao.
-- **Delete:** **Remove saved login** dabao. Agli baar automatic login ke liye dobara details save karni hongi.
-- **Privacy:** Credentials isi browser profile ke local extension storage mein rehte hain. Extension unhe encrypt nahi karta. Apne personal browser profile mein use karo.
+- To update your password, open the extension, check your registration ID, enter the new password, and select **Save and open UMS**.
+- To delete your saved details, select **Remove saved login**. Save your details again whenever you want to turn auto-login back on.
 
-## Agar setup mein dikkat aaye
+The extension stores your credentials locally in your browser profile without encrypting them. Use it in your personal browser profile.
 
-- **Manifest missing:** Extracted folder ke andar jaakar woh folder choose karo jisme seedha `manifest.json` hai.
-- **Extension update karna hai:** Latest ZIP extract karo. Pehle load kiye folder ki files update karo, extensions page par **Reload** dabao aur UMS tab refresh karo.
-- **Form submit nahi hua:** Official UMS login page aur saved ID check karo. Portal ka form ya verification flow badal jaye to manually sign in karo. Live UMS par Cloudflare ke baad ka login abhi independently verify nahi hua hai.
+## Troubleshooting
+
+- **Missing manifest:** Select the folder that directly contains `manifest.json`. If you see another folder inside the one you extracted, open it and look for the file.
+- **Updating the extension:** Extract the latest ZIP and copy the updated files into the folder you originally loaded. Select **Reload** on the browser's extensions page, then refresh the UMS tab.
+- **Login form does not submit:** Check that you are on the official UMS login page and that your saved ID is correct. If the portal changes its form or verification steps, sign in manually. The second password step after Cloudflare verification still needs testing on the live portal.
