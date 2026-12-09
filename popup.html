@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>LPU UMS AV Login</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <h1>LPU UMS AV Login</h1>
+  <form id="settings">
+    <label for="registration">Registration ID</label>
+    <input id="registration" type="text" autocomplete="username" required>
+    <label for="password">UMS password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button id="save" disabled>Save and open UMS</button>
+  </form>
+  <div class="actions">
+    <a href="https://ums.lpu.in/lpuums/" target="_blank" rel="noopener">Open UMS</a>
+    <button id="clear" type="button" disabled>Remove saved login</button>
+  </div>
+  <p id="status" role="status"></p>
+</main>
+<script src="popup.js"></script>
+</html>
